@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nigat Consulting - IMS Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .sidebar {
+            transition: transform 0.3s ease-in-out;
+        }
+        .main-content {
+            transition: margin-left 0.3s ease-in-out;
+        }
+        .nav-link.active {
+            background-color: #3b82f6;
+            color: white;
+            font-weight: 600;
+        }
+        .template-card {
+            border-left-width: 4px;
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 4px solid #3498db;
+            width: 40px;
+            height: 40px;
+            animation: spin 2s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .progress-bar-container {
+            background-color: #e0e0e0;
+            border-radius: 9999px;
+            overflow: hidden;
+            height: 20px;
+        }
+        .progress-bar {
+            background-color: #3b82f6;
+            height: 100%;
+            transition: width 0.5s ease-in-out;
+            text-align: center;
+            color: white;
+            font-size: 12px;
+            line-height: 20px;
+        }
+        .item-row.completed {
+            text-decoration: line-through;
+            color: #9ca3af;
+        }
+        .annex-control-row:hover {
+            background-color: #f9fafb;
+        }
+        .risk-low { background-color: #dcfce7; color: #166534; }
+        .risk-medium { background-color: #fef9c3; color: #854d0e; }
+        .risk-high { background-color: #fee2e2; color: #991b1b; }
+        .risk-critical { background-color: #f3e8ff; color: #6b21a8; }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Welcome Page -->
+    <div id="welcomePage" class="fixed inset-0 bg-white flex flex-col items-center justify-center p-8 z-50 hidden">
+        <div class="text-center max-w-3xl">
+            <svg class="w-24 h-24 text-blue-600 mx-auto mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Welcome to the Nigat Consulting IMS Platform</h1>
+            <p class="text-lg text-gray-600 mb-8">Your partner in achieving excellence. This powerful tool will guide you step-by-step through the process of implementing and managing your ISO management system, tailored specifically to your industry and goals.</p>
+            <button id="showSetupModalButton" class="bg-blue-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-blue-700 transition duration-300">Begin Your Implementation Journey</button>
+        </div>
+    </div>
+
+    <div id="appContainer" class="flex h-screen hidden">
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="sidebar bg-white w-72 min-h-screen p-4 shadow-lg fixed lg:relative transform -translate-x-full lg:translate-x-0 z-40">
+            <div class="flex items-center pb-4 border-b">
+                 <svg class="w-10 h-10 text-blue-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                <h2 class="text-xl font-bold text-gray-800">Nigat Consulting</h2>
+            </div>
+            <div class="mt-4">
+                <p class="text-sm font-semibold text-gray-700 mb-1">Implementation Progress</p>
+                <div class="progress-bar-container">
+                    <div id="progressBar" class="progress-bar" style="width: 0%;">0%</div>
+                </div>
+            </div>
+            <nav id="main-nav" class="mt-4 flex flex-col h-[calc(100%-150px)] overflow-y-auto">
+                <div class="flex-grow">
+                    <a href="#home" class="nav-link flex items-center p-3 my-1 rounded-lg text-gray-700 hover:bg-blue-100 active">
+                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                        Dashboard
+                    </a>
+                    
+                    <span class="text-xs font-semibold text-gray-500 uppercase mt-4 block px-3">Modules</span>
+                    <a href="#actionItems" class="nav-link flex items-center p-3 my-1 rounded-lg text-gray-700 hover:bg-blue-100">
+                        <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                        Action Items
+                    </a>
+                    <a href="#riskRegister" class="nav-link flex items-center p-3 my-1 rounded-lg text-gray-700 hover:bg-blue-100">
+                        <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8.257 3.099c.636-1.214 2.852-1.214 3.488 0l4.238 8.112c.636 1.214-.474 2.789-1.744 2.789H5.763c-1.27 0-2.38-1.575-1.744-2.789l4.238-8.112zM10 12a1 1 0 100-2 1 1 0 000 2zm0-4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1z" clip-rule="evenodd" /></svg>
+                        Risk Register
+                    </a>
+                     <a href="#complianceTracker" class="nav-link flex items-center p-3 my-1 rounded-lg text-gray-700 hover:bg-blue-100">
+                        <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm3.707 2.293a1 1 0 010 1.414l-1 1a1 1 0 11-1.414-1.414l1-1a1 1 0 011.414 0zM10 16a1 1 0 01-1 1H5a1 1 0 110-2h4a1 1 0 011 1zm3.707-1.293a1 1 0 010 1.414l-1 1a1 1 0 01-1.414-1.414l1-1a1 1 0 011.414 0zM16 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zm-8-3.707a1 1 0 011.414 0l1 1a1 1 0 11-1.414 1.414l-1-1a1 1 0 010-1.414zM4 10a1 1 0 01-1 1H2a1 1 0 110-2h1a1 1 0 011 1zM6.293 6.293a1 1 0 011.414 0l1 1a1 1 0 11-1.414 1.414l-1-1a1 1 0 010-1.414z" /><path d="M10 4a6 6 0 100 12 6 6 0 000-12zM3 10a7 7 0 1114 0 7 7 0 01-14 0z" /></svg>
+                        Compliance Tracker
+                    </a>
+                    <a href="#auditModule" class="nav-link flex items-center p-3 my-1 rounded-lg text-gray-700 hover:bg-blue-100">
+                         <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 2a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2V4a2 2 0 00-2-2H4zm5.707 6.293a1 1 0 010 1.414l-3 3a1 1 0 01-1.414-1.414L8.586 9 6.293 6.707a1 1 0 011.414-1.414l3 3zm4 0a1 1 0 010 1.414l-3 3a1 1 0 01-1.414-1.414L12.586 9 10.293 6.707a1 1 0 111.414-1.414l3 3z" clip-rule="evenodd" /></svg>
+                        Internal Audits
+                    </a>
+                     <a href="#correctiveActions" class="nav-link flex items-center p-3 my-1 rounded-lg text-gray-700 hover:bg-blue-100">
+                        <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path d="M18.25 10a8.25 8.25 0 11-16.5 0 8.25 8.25 0 0116.5 0zM8.25 11.037a.75.75 0 01-1.5 0V8.25a.75.75 0 011.5 0v2.787zM8.25 13.5a.75.75 0 100-1.5.75.75 0 000 1.5zM12.5 10a.75.75 0 000 1.5h.008a.75.75 0 000-1.5H12.5zm1.5.75a.75.75 0 10-1.5 0v.008a.75.75 0 101.5 0V10.75z" /></svg>
+                        Corrective Actions
+                    </a>
+
+                    <span class="text-xs font-semibold text-gray-500 uppercase mt-4 block px-3">Standard</span>
+                    <a href="#clause4" class="nav-link flex items-center p-3 my-1 rounded-lg text-gray-700 hover:bg-blue-100">
+                        <span class="font-bold mr-3">4.</span> Context
+                    </a>
+                    <a href="#clause5" class="nav-link flex items-center p-3 my-1 rounded-lg text-gray-700 hover:bg-blue-100">
+                        <span class="font-bold mr-3">5.</span> Leadership
+                    </a>
+                    <a href="#clause6" class="nav-link flex items-center p-3 my-1 rounded-lg text-gray-700 hover:bg-blue-100">
+                        <span class="font-bold mr-3">6.</span> Planning
+                    </a>
+                    <a href="#clause7" class="nav-link flex items-center p-3 my-1 rounded-lg text-gray-700 hover:bg-blue-100">
+                        <span class="font-bold mr-3">7.</span> Support
+                    </a>
+                    <a href="#clause8" class="nav-link flex items-center p-3 my-1 rounded-lg text-gray-700 hover:bg-blue-100">
+                        <span class="font-bold mr-3">8.</span> Operation
+                    </a>
+                    <a href="#clause9" class="nav-link flex items-center p-3 my-1 rounded-lg text-gray-700 hover:bg-blue-100">
+                        <span class="font-bold mr-3">9.</span> Performance
+                    </a>
+                    <a href="#clause10" class="nav-link flex items-center p-3 my-1 rounded-lg text-gray-700 hover:bg-blue-100">
+                        <span class="font-bold mr-3">10.</span> Improvement
+                    </a>
+                    <a id="annexA-nav-link" href="#annexA" class="nav-link flex items-center p-3 my-1 rounded-lg text-gray-700 hover:bg-blue-100 hidden">
+                        <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" /><path fill-rule="evenodd" d="M4 5a2 2 0 012-2h8a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h4a1 1 0 100-2H7zm0 4a1 1 0 100 2h4a1 1 0 100-2H7z" clip-rule="evenodd" /></svg>
+                        Annex A Controls
+                    </a>
+                     <span class="text-xs font-semibold text-gray-500 uppercase mt-4 block px-3">Resources</span>
+                      <a href="#integrationMap" class="nav-link flex items-center p-3 my-1 rounded-lg text-gray-700 hover:bg-blue-100">
+                        <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path d="M12.25 10a2.25 2.25 0 10-4.5 0 2.25 2.25 0 004.5 0z" /><path fill-rule="evenodd" d="M.664 10.59a1.651 1.651 0 010-1.186A10.004 10.004 0 0110 3c4.257 0-7.893-2.66-9.336-6.41.147.381.146.804 0 1.186A10.004 10.004 0 0110 17c-4.257 0-7.893-2.66-9.336-6.41zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd" /></svg>
+                        Integration Map
+                    </a>
+                     <a href="#training" class="nav-link flex items-center p-3 my-1 rounded-lg text-gray-700 hover:bg-blue-100">
+                        <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path d="M10.362 1.096a.75.75 0 00-.724 0L2.25 5.542a.75.75 0 00-.675.68v7.556c0 .323.208.609.509.713l7.086 2.362a.75.75 0 00.675 0l7.086-2.362a.75.75 0 00.509-.713V6.222a.75.75 0 00-.675-.68L10.362 1.096zM15 6.538L10 8.21 5 6.538V5.79l5-1.667 5 1.667v.748z" /><path d="M4.5 13.232V8.016l5.5 1.833v5.216l-5.5-1.833zm11 0l-5.5 1.833v-5.216l5.5-1.833v5.216z" /></svg>
+                        Training
+                    </a>
+                </div>
+                <div class="mt-auto">
+                     <button id="resetAppButton" class="w-full text-sm text-center text-gray-500 hover:text-red-600 p-2 rounded-lg hover:bg-red-50">Reset Application</button>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main id="main-content" class="main-content flex-1 p-6 lg:p-10 overflow-y-auto relative flex flex-col justify-between">
+            <div>
+                 <button id="menu-toggle" class="lg:hidden fixed top-4 left-4 z-50 bg-white p-2 rounded-md shadow-md">
+                    <svg class="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+                
+                <div id="content-wrapper">
+                    <!-- Dynamic Content Sections -->
+                    <div id="home" class="content-section"></div>
+                    <div id="actionItems" class="content-section hidden"></div>
+                    <div id="riskRegister" class="content-section hidden"></div>
+                    <div id="complianceTracker" class="content-section hidden"></div>
+                    <div id="auditModule" class="content-section hidden"></div>
+                    <div id="correctiveActions" class="content-section hidden"></div>
+                    <div id="integrationMap" class="content-section hidden"></div>
+                    <div id="training" class="content-section hidden"></div>
+                    <div id="clause4" class="content-section hidden"></div>
+                    <div id="clause5" class="content-section hidden"></div>
+                    <div id="clause6" class="content-section hidden"></div>
+                    <div id="clause7" class="content-section hidden"></div>
+                    <div id="clause8" class="content-section hidden"></div>
+                    <div id="clause9" class="content-section hidden"></div>
+                    <div id="clause10" class="content-section hidden"></div>
+                    <div id="annexA" class="content-section hidden"></div>
+                </div>
+            </div>
+             <footer class="text-center text-xs text-gray-500 py-4 mt-8 border-t">
+                © 2025 Nigat Consulting. All rights reserved. <br> This tool is the exclusive property of Nigat Consulting. Unauthorized use, reproduction, or distribution is strictly prohibited.
+            </footer>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="setupModal" class="fixed inset-0 bg-black bg-opacity-60 hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-lg shadow-2xl w-full max-w-lg p-6">
+            <h3 class="text-2xl font-bold text-gray-800 mb-2">Project Setup</h3>
+            <p class="text-gray-600 mb-4">Let's get your project set up. Please provide the following details.</p>
+            
+            <label for="clientNameInput" class="font-semibold text-gray-700">Client Name / Company Name</label>
+            <input type="text" id="clientNameInput" placeholder="Enter Name" class="w-full p-3 border rounded-md mt-1 mb-4">
+            
+            <label for="standardSelector" class="font-semibold text-gray-700">Management System Standard</label>
+            <select id="standardSelector" class="w-full p-3 border rounded-md mt-1 mb-4">
+                <option value="iso9001">ISO 9001:2015 (Quality)</option>
+                <option value="iso14001">ISO 14001:2015 (Environmental)</option>
+                <option value="iso27001">ISO 27001:2022 (Information Security)</option>
+            </select>
+            
+            <label for="sectorSelector" class="font-semibold text-gray-700">Industry Sector</label>
+            <select id="sectorSelector" class="w-full p-3 border rounded-md mt-1 mb-6">
+                <option value="Manufacturing">Manufacturing</option>
+                <option value="Software Development">Software Development</option>
+                <option value="Healthcare">Healthcare</option>
+                <option value="Service Industry">General Service Industry</option>
+                <option value="Other">Other</option>
+            </select>
+            <button id="saveSetupButton" class="w-full bg-blue-600 text-white px-4 py-3 rounded-lg font-semibold hover:bg-blue-700">Save and Start</button>
+        </div>
+    </div>
+
+    <div id="templateModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-lg shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col">
+            <div class="flex justify-between items-center p-4 border-b">
+                <h3 id="modalTitle" class="text-xl font-semibold text-gray-800">Template</h3>
+                <button id="closeModal" class="text-gray-500 hover:text-gray-800 text-3xl">&times;</button>
+            </div>
+            <div class="p-6 overflow-y-auto">
+                <textarea id="modalText" class="w-full h-96 p-2 border rounded-md bg-gray-50 font-mono text-sm"></textarea>
+            </div>
+            <div id="templateModalFooter" class="p-4 border-t flex justify-end items-center space-x-2"></div>
+        </div>
+    </div>
+    
+    <div id="geminiModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-lg shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col">
+            <div class="flex justify-between items-center p-4 border-b">
+                <h3 id="geminiModalTitle" class="text-xl font-semibold text-gray-800">✨ AI Assistant</h3>
+                <button id="closeGeminiModal" class="text-gray-500 hover:text-gray-800 text-3xl">&times;</button>
+            </div>
+            <div class="p-6 overflow-y-auto">
+                <p id="geminiModalPrompt" class="mb-4 text-gray-600"></p>
+                <textarea id="geminiModalInput" class="w-full p-2 border rounded-md" rows="3" placeholder="Describe your process, industry, or problem here..."></textarea>
+                <div id="geminiModalResult" class="mt-4 p-4 border rounded-md bg-gray-50 min-h-[100px] whitespace-pre-wrap"></div>
+                <div id="geminiLoader" class="hidden justify-center items-center mt-4">
+                    <div class="loader"></div>
+                </div>
+            </div>
+            <div class="p-4 border-t flex justify-end">
+                 <button id="geminiGenerateButton" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 flex items-center">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                    Generate
+                 </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const appContainer = document.getElementById('appContainer');
+            const welcomePage = document.getElementById('welcomePage');
+            const setupModal = document.getElementById('setupModal');
+            const saveSetupButton = document.getElementById('saveSetupButton');
+            const showSetupModalButton = document.getElementById('showSetupModalButton');
+            const clientNameInput = document.getElementById('clientNameInput');
+            const standardSelector = document.getElementById('standardSelector');
+            const sectorSelector = document.getElementById('sectorSelector');
+            const sidebar = document.getElementById('sidebar');
+            const menuToggle = document.getElementById('menu-toggle');
+            const progressBar = document.getElementById('progressBar');
+            const resetAppButton = document.getElementById('resetAppButton');
+            const annexANavLink = document.getElementById('annexA-nav-link');
+            let totalCheckboxes = 0;
+            
+            let appState = {};
+            const defaultAppState = {
+                clientName: null, standard: null, sector: null,
+                actionItems: [], risks: [], complianceItems: [],
+                auditPlan: [], auditFindings: [], correctiveActions: [],
+                annexAStatus: {}
+            };
+
+            const standardsData = {
+                "iso9001": { name: "ISO 9001:2015 (Quality Management)", hasMandatoryAnnex: false, clauseContent: {}, templates: {}, geminiTools: {} },
+                "iso14001": { name: "ISO 14001:2015 (Environmental Management)", hasMandatoryAnnex: false, clauseContent: {}, templates: {}, geminiTools: {} },
+                "iso27001": { name: "ISO 27001:2022 (Information Security)", hasMandatoryAnnex: true, clauseContent: {}, templates: {}, geminiTools: {} }
+            };
+            
+            function populateAllData() {
+                // ISO 9001 DATA
+                standardsData.iso9001.clauseContent = {
+                    clause4: { title: 'Clause 4: Context of the Organization (Quality)', description: 'Understand your business environment, stakeholders, and define the scope of your Quality Management System (QMS).', guidance: (s, e) => [{ title: '4.1: Understanding Context', text: `Use SWOT/PESTLE to identify quality-related issues.` }, {title: '4.2: Interested Parties', text: 'Identify stakeholders (customers, suppliers, employees, regulators) and their requirements.'}], templates: ['swotTemplate', 'interestedPartiesTemplate', 'scopeTemplate'], checklist: [{ id: 'c4_1', label: 'Internal/external issues identified.' }, { id: 'c4_2', label: 'Interested parties and requirements identified.' }, {id: 'c4_3', label: 'QMS scope is documented.'}] },
+                    clause5: { title: 'Clause 5: Leadership (Quality)', description: 'Top management must demonstrate commitment, establish a quality policy, and define roles.', guidance: (s, e) => [{title: '5.1: Leadership & Commitment', text: 'Management must be actively involved through reviews, resource allocation, and promoting quality.'},{title: '5.2: Quality Policy', text: 'Develop a policy that commits to customer satisfaction and continual improvement.'}, {title: '5.3: Roles & Responsibilities', text: 'Clearly define and communicate roles within the QMS.'}], templates: ['policyTemplate', 'rolesTemplate'], checklist: [{id: 'c5_1', label: 'Leadership commitment is evident.'}, {id: 'c5_2', label: 'Quality policy is established and communicated.'}, {id: 'c5_3', label: 'Roles and responsibilities are defined.'}] },
+                    clause6: { title: 'Clause 6: Planning (Quality)', description: 'Focus on risk-based thinking. Identify risks/opportunities, set quality objectives, and plan for changes.', guidance: (s, e) => [{title: '6.1: Risks & Opportunities', text: 'Use the Risk Register module to log and assess risks to achieving quality objectives.'}, {title: '6.2: Quality Objectives', text: 'Set measurable objectives that are consistent with the quality policy.'}], templates: ['riskRegisterTemplate', 'objectivesTemplate'], geminiTools: ['riskHelper', 'objectiveHelper'], checklist: [{id: 'c6_1', label: 'Risks & opportunities identified.'}, {id: 'c6_2', label: 'Measurable quality objectives are set.'}] },
+                    clause7: { title: 'Clause 7: Support (Quality)', description: 'Covers resources needed: people, infrastructure, competence, communication, and documented information.', guidance: (s, e) => [{title: '7.2: Competence', text: 'Ensure your team has the skills needed to perform their jobs effectively.'}, {title: '7.5: Documented Information', text: 'Establish a process for creating, updating, and controlling documents and records.'}], templates: ['competenceMatrixTemplate', 'trainingRecordTemplate', 'masterDocListTemplate'], checklist: [{id: 'c7_1', label: 'Resources are adequate.'}, {id: 'c7_2', label: 'Employee competence is managed.'}, {id: 'c7_4', label: 'Documented information is controlled.'}] },
+                    clause8: { title: 'Clause 8: Operation (Quality)', description: 'The "doing" part of your business—processes for delivering products/services.', guidance: (s, e) => [{title: '8.1: Operational Planning', text: 'Plan and control the processes needed to meet product/service requirements.'},{title: '8.4: External Providers', text: 'Establish criteria for how you choose and manage your suppliers.'}], templates: ['supplierEvalTemplate', 'approvedSupplierTemplate', 'ncrTemplate'], checklist: [{id: 'c8_1', label: 'Operational processes are controlled.'}, {id: 'c8_2', label: 'Supplier controls are in place.'}, {id: 'c8_5', label: 'Nonconforming outputs are controlled.'}] },
+                    clause9: { title: 'Clause 9: Performance Evaluation (Quality)', description: 'Check how well the QMS is working via monitoring, internal audits, and management reviews.', guidance: (s, e) => [{title: '9.1: Monitoring & Measurement', text: 'Determine what needs to be monitored, measured, analyzed, and evaluated.'},{title: '9.2: Internal Audit', text: 'Use the Audit Module to plan and record findings from your internal audits.'}], templates: ['auditScheduleTemplate', 'auditReportTemplate', 'managementReviewTemplate'], geminiTools: ['auditQuestionHelper'], checklist: [{id: 'c9_1', label: 'Performance is monitored.'}, {id: 'c9_2', label: 'Internal audits are conducted.'}, {id: 'c9_3', label: 'Management review is conducted.'}] },
+                    clause10: { title: 'Clause 10: Improvement (Quality)', description: 'Address nonconformities with corrective actions and drive continual improvement.', guidance: (s, e) => [{title: '10.2: Corrective Action', text: 'Use the Corrective Action module to track nonconformities and their resolution.'}], templates: ['carTemplate', 'improvementRegisterTemplate'], checklist: [{id: 'c10_1', label: 'Improvement process is active.'}, {id: 'c10_2', label: 'Corrective actions are managed.'}] },
+                };
+                standardsData.iso9001.templates = { swotTemplate: {title: 'SWOT Analysis', content: 'STRENGTHS:\n\nWEAKNESSES:\n\nOPPORTUNITIES:\n\nTHREATS:\n'}, policyTemplate: {title: 'Quality Policy', content: '[Company Name] is committed to...'}, riskRegisterTemplate: {title: 'Risk Register', content: '...'}, objectivesTemplate: {title: 'Objectives Matrix', content: '...'}, competenceMatrixTemplate: {title: 'Competence Matrix', content: '...'}, trainingRecordTemplate: {title: 'Training Record', content: '...'}, masterDocListTemplate: {title: 'Master Document List', content: '...'}, supplierEvalTemplate: {title: 'Supplier Evaluation', content: '...'}, approvedSupplierTemplate: {title: 'Approved Supplier List', content: '...'}, ncrTemplate: {title: 'Nonconformance Report', content: '...'}, auditScheduleTemplate: {title: 'Audit Schedule', content: '...'}, auditReportTemplate: {title: 'Audit Report', content: '...'}, managementReviewTemplate: {title: 'Management Review Minutes', content: '...'}, carTemplate: {title: 'Corrective Action Report', content: '...'}, improvementRegisterTemplate: {title: 'Improvement Register', content: '...'}};
+                standardsData.iso9001.geminiTools = { riskHelper: { name: '✨ AI Risk Assistant', buildPrompt: (i,s) => `As an ISO 9001 consultant for ${s}, brainstorm risks for: "${i}".`}, objectiveHelper: { name: '✨ AI Objective Suggester', buildPrompt: (i,s) => `As an ISO 9001 consultant, suggest SMART objectives for: "${i}".`}, auditQuestionHelper: {name: '✨ AI Audit Question Generator', buildPrompt: (i,s) => `As an ISO 9001 auditor, generate audit questions for this process: "${i}".`}, templateHelper: {name: '✨ AI Template Helper', buildPrompt: (i,s,t) => `As an ISO 9001 consultant, draft a "${t}" based on: "${i}".`}};
+
+                // ISO 14001 DATA
+                standardsData.iso14001.clauseContent = {
+                    clause4: { title: 'Clause 4: Context of the Organization (Environmental)', description: 'Understand environmental conditions and define the scope of your Environmental Management System (EMS).', guidance: (s, e) => [{title: '4.1: Understanding Context', text: 'Identify environmental conditions (e.g., climate change, resource availability) that can affect or be affected by your organization.'}], templates: ['swotTemplate', 'interestedPartiesTemplate', 'scopeTemplate'], checklist: [{ id: 'c4_1', label: 'Environmental conditions are identified.' }, {id: 'c4_2', label: 'EMS scope is documented.'}] },
+                    clause5: { title: 'Clause 5: Leadership (Environmental)', description: 'Top management must establish an environmental policy and define roles.', guidance: (s, e) => [{title: '5.2: Environmental Policy', text: 'Develop a policy committed to environmental protection, pollution prevention, and fulfilling compliance obligations.'}], templates: ['policyTemplate', 'rolesTemplate'], checklist: [{ id: 'c5_1', label: 'Environmental policy is established.'}, {id: 'c5_2', label: 'Roles and responsibilities for the EMS are assigned.'}] },
+                    clause6: { title: 'Clause 6: Planning (Environmental)', description: 'Identify environmental aspects, compliance obligations, and set objectives.', guidance: (s, e) => [{title: '6.1.2: Environmental Aspects', text: 'Identify activities, products, and services that interact with the environment (e.g., energy use, waste generation).'}, {title: '6.1.3: Compliance Obligations', text: 'Identify and maintain a list of legal and other requirements related to your environmental aspects.'}], templates: ['envAspectsRegisterTemplate', 'complianceTrackerTemplate', 'envObjectivesTemplate'], checklist: [{ id: 'c6_1', label: 'Environmental aspects and impacts identified.'}, {id: 'c6_2', label: 'Compliance obligations are tracked.'}, {id: 'c6_3', label: 'Environmental objectives are established.'}] },
+                    clause7: { title: 'Clause 7: Support (Environmental)', description: 'Covers resources, competence, awareness, and communication for the EMS.', guidance: (s, e) => [{title: '7.3: Awareness', text: 'Ensure all personnel are aware of the environmental policy and their role in the EMS.'}], templates: ['competenceMatrixTemplate', 'trainingRecordTemplate'], checklist: [{ id: 'c7_1', label: 'Personnel are competent and aware.'}, {id: 'c7_2', label: 'Communication processes for environmental matters are in place.'}] },
+                    clause8: { title: 'Clause 8: Operation (Environmental)', description: 'Plan and control processes related to significant environmental aspects and emergency preparedness.', guidance: (s, e) => [{title: '8.2: Emergency Preparedness', text: 'Plan and test responses for potential environmental emergencies (e.g., chemical spills).'}], templates: ['emergencyPlanTemplate'], checklist: [{ id: 'c8_1', label: 'Operational controls for environmental aspects are in place.'}, {id: 'c8_2', label: 'Emergency response plans are tested.'}] },
+                    clause9: { title: 'Clause 9: Performance Evaluation (Environmental)', description: 'Monitor environmental performance, evaluate compliance, and conduct internal audits.', guidance: (s, e) => [{title: '9.1.2: Evaluation of Compliance', text: 'Periodically evaluate your compliance with legal and other requirements.'}], templates: ['auditScheduleTemplate', 'auditReportTemplate', 'managementReviewTemplate'], checklist: [{ id: 'c9_1', label: 'Environmental performance monitored.'}, {id: 'c9_2', label: 'Compliance is evaluated.'}] },
+                    clause10: { title: 'Clause 10: Improvement (Environmental)', description: 'Address environmental nonconformities and drive continual improvement of the EMS.', guidance: (s, e) => [{title: '10.2: Corrective Action', text: 'When an environmental incident occurs, investigate the root cause and take action to prevent recurrence.'}], templates: ['carTemplate', 'improvementRegisterTemplate'], checklist: [{ id: 'c10_1', label: 'Improvement of EMS is evident.'}, {id: 'c10_2', label: 'Nonconformities lead to corrective actions.'}] },
+                };
+                standardsData.iso14001.templates = { ...standardsData.iso9001.templates, envAspectsRegisterTemplate: {title: 'Environmental Aspects Register', content: '...'}, emergencyPlanTemplate: {title: 'Emergency Plan', content: '...'}, complianceTrackerTemplate: {title: 'Compliance Tracker', content: '...'}, envObjectivesTemplate: {title: 'Environmental Objectives', content: '...'}};
+                standardsData.iso14001.geminiTools = { ...standardsData.iso9001.geminiTools, riskHelper: {name: '✨ AI Env. Aspect Helper', buildPrompt: (i,s) => `As an ISO 14001 consultant for ${s}, brainstorm environmental aspects for: "${i}".` }};
+
+                // ISO 27001 DATA
+                standardsData.iso27001.clauseContent = {
+                    clause4: { title: 'Clause 4: Context of the Organization (InfoSec)', description: 'Understand your information security context and define the scope of your Information Security Management System (ISMS).', guidance: (s, e) => [{title: '4.2: Interested Parties', text: 'Identify stakeholders and their information security requirements (e.g., contractual, legal).'}], templates: ['swotTemplate', 'interestedPartiesTemplate', 'scopeTemplate'], checklist: [{ id: 'c4_1', label: 'Info security context is understood.' }, {id: 'c4_2', label: 'ISMS scope is documented.'}] },
+                    clause5: { title: 'Clause 5: Leadership (InfoSec)', description: 'Top management must establish an information security policy and define roles.', guidance: (s, e) => [{title: '5.2: Information Security Policy', text: 'Develop a high-level policy that sets the direction for information security in the organization.'}], templates: ['policyTemplate', 'rolesTemplate'], checklist: [{ id: 'c5_1', label: 'InfoSec policy is established.'}, {id: 'c5_2', label: 'InfoSec roles and responsibilities are assigned.'}] },
+                    clause6: { title: 'Clause 6: Planning (InfoSec)', description: 'Define the risk assessment process, conduct risk treatment, and set security objectives.', guidance: (s, e) => [{title: '6.1.3: Information Security Risk Treatment', text: 'You MUST produce a Statement of Applicability (SoA) comparing your risks against the mandatory controls in Annex A.'}], templates: ['securityRiskRegisterTemplate', 'soaTemplate', 'objectivesTemplate'], checklist: [{ id: 'c6_1', label: 'Risk assessment process is defined.'}, { id: 'c6_2', label: 'Statement of Applicability produced.'}] },
+                    clause7: { title: 'Clause 7: Support (InfoSec)', description: 'Covers resources, competence, awareness, and communication for the ISMS.', guidance: (s, e) => [{title: '7.3: Awareness', text: 'Personnel must be aware of the InfoSec policy and their contribution to it (e.g., password security).'}], templates: ['competenceMatrixTemplate', 'trainingRecordTemplate'], checklist: [{ id: 'c7_1', label: 'Personnel are competent and aware.'}, {id: 'c7_2', label: 'Documented information is controlled.'}] },
+                    clause8: { title: 'Clause 8: Operation (InfoSec)', description: 'Implement the risk treatment plan and conduct risk assessments.', guidance: (s, e) => [{title: '8.1: Operational Planning', text: 'Implement the controls identified in your risk treatment plan.'}], templates: [], checklist: [{ id: 'c8_1', label: 'Risk treatment plan implemented.'}, {id: 'c8_2', label: 'Risk assessments are performed periodically.'}] },
+                    clause9: { title: 'Clause 9: Performance Evaluation (InfoSec)', description: 'Monitor security performance, conduct internal audits, and hold management reviews.', guidance: (s, e) => [{title: '9.2: Internal Audit', text: 'Audit the ISMS against ISO 27001 requirements and your selected Annex A controls.'}], templates: ['auditScheduleTemplate', 'auditReportTemplate'], checklist: [{ id: 'c9_1', label: 'Security performance is monitored.'}, {id: 'c9_2', label: 'Internal ISMS audits are conducted.'}] },
+                    clause10: { title: 'Clause 10: Improvement (InfoSec)', description: 'Address information security nonconformities and drive continual improvement.', guidance: (s, e) => [{title: '10.1: Corrective Action', text: 'When a security incident or nonconformity occurs, investigate its root cause and take action.'}], templates: ['carTemplate', 'improvementRegisterTemplate'], checklist: [{ id: 'c10_1', label: 'Improvement of ISMS is evident.'}, {id: 'c10_2', label: 'Security nonconformities are managed.'}] },
+                    annexA: { title: 'Annex A: Information Security Controls', description: 'Annex A provides a mandatory reference set of 93 information security controls. You must review these and determine their applicability as part of your risk treatment process. The results are documented in your Statement of Applicability (SoA).', controls: {} },
+                };
+                standardsData.iso27001.templates = { ...standardsData.iso9001.templates, securityRiskRegisterTemplate: {title: 'InfoSec Risk Register', content: '...'}, soaTemplate: {title: 'Statement of Applicability (SoA)', content: '...'}};
+                standardsData.iso27001.geminiTools = { ...standardsData.iso9001.geminiTools, riskHelper: {name: '✨ AI InfoSec Risk Helper', buildPrompt: (i,s) => `As an ISO 27001 consultant for ${s}, brainstorm info security risks for: "${i}".`}};
+            }
+            populateAllData();
+            
+            // --- INITIALIZATION ---
+            initializeAppState();
+
+            function initializeAppState() {
+                const savedState = localStorage.getItem('appState');
+                if (savedState) {
+                    appState = JSON.parse(savedState);
+                    appContainer.classList.remove('hidden');
+                    startApp();
+                } else {
+                    appState = JSON.parse(JSON.stringify(defaultAppState));
+                    welcomePage.classList.remove('hidden');
+                    welcomePage.style.display = 'flex';
+                }
+            }
+            
+            function startApp() {
+                const { clientName, standard, sector } = appState;
+                renderAllContent(clientName, standard, sector);
+                setupNavigation();
+                setupEventListeners();
+                updateProgressBar();
+            }
+
+            showSetupModalButton.addEventListener('click', () => {
+                welcomePage.style.display = 'none';
+                setupModal.style.display = 'flex';
+            });
+            
+            saveSetupButton.addEventListener('click', () => {
+                const clientName = clientNameInput.value.trim();
+                const selectedStandard = standardSelector.value;
+                const selectedSector = sectorSelector.value;
+                if (!clientName) {
+                    alert("Please enter a client or company name.");
+                    return;
+                }
+                appState.clientName = clientName;
+                appState.standard = selectedStandard;
+                appState.sector = selectedSector;
+                saveState();
+                setupModal.style.display = 'none';
+                appContainer.classList.remove('hidden');
+                initializeAppState();
+            });
+            
+            resetAppButton.addEventListener('click', () => {
+                if (confirm("Are you sure you want to reset the application? All progress and data will be lost.")) {
+                    localStorage.clear();
+                    location.reload();
+                }
+            });
+
+            // --- DYNAMIC CONTENT RENDERING ---
+            function renderAllContent(clientName, standard, sector) {
+                const standardInfo = standardsData[standard];
+                const contentData = standardInfo.clauseContent;
+
+                annexANavLink.classList.toggle('hidden', !standardInfo.hasMandatoryAnnex);
+                
+                const moduleRenderers = {
+                    home: getHomePageHTML,
+                    actionItems: generateActionItemsHTML,
+                    riskRegister: generateRiskRegisterHTML,
+                    complianceTracker: generateComplianceTrackerHTML,
+                    auditModule: generateAuditModuleHTML,
+                    correctiveActions: generateCorrectiveActionsHTML,
+                    integrationMap: generateIntegrationMapHTML,
+                    training: generateTrainingHTML,
+                    ...Object.keys(contentData).reduce((acc, key) => {
+                        acc[key] = () => generateClauseHTML(key, contentData[key], sector, standard);
+                        return acc;
+                    }, {})
+                };
+
+                for(const pageId in moduleRenderers) {
+                    const el = document.getElementById(pageId);
+                    if (el) {
+                         el.innerHTML = moduleRenderers[pageId](clientName, standard, sector);
+                    }
+                }
+                
+                setupModuleData();
+                setupChecklists(standard);
+                updateProgressBar();
+            }
+            
+            // --- HTML GENERATORS ---
+            function getHomePageHTML(clientName, standard, sector) {
+                const standardInfo = standardsData[standard];
+                let annexNote = !standardInfo.hasMandatoryAnnex ? `<div class="mt-6 p-4 bg-yellow-50 border-l-4 border-yellow-400 text-yellow-800 rounded-r-lg"><h4 class="font-bold">Note on Annexes</h4><p>For ${standardInfo.name}, the Annexes provided in the standard are for informational guidance only and are not mandatory for implementation.</p></div>` : '';
+                
+                return `
+                    <h1 class="text-4xl font-bold text-gray-800 mb-2">Welcome, ${clientName}!</h1>
+                    <p class="text-lg text-gray-600 mb-2">Dashboard for <span class="font-semibold text-blue-600">${standardInfo.name}</span>.</p>
+                    <p class="text-md text-gray-500 mb-8">Tailored for the <span class="font-semibold">${sector}</span> sector.</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                            <h3 class="text-4xl font-bold text-blue-600">${appState.actionItems.filter(i => !i.completed).length}</h3>
+                            <p class="text-gray-500">Open Action Items</p>
+                        </div>
+                         <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                             <h3 class="text-4xl font-bold text-red-600">${(appState.risks || []).filter(r => (r.likelihood * r.severity) >= 15).length}</h3>
+                            <p class="text-gray-500">High-Priority Risks</p>
+                        </div>
+                         <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                            <h3 class="text-4xl font-bold text-green-600" id="compliancePercent">0%</h3>
+                            <p class="text-gray-500">Gap Analysis Complete</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h2 class="text-2xl font-semibold text-gray-700 mb-4">How to Use This Guide</h2>
+                        <ul class="list-disc list-inside space-y-2 text-gray-600">
+                            <li>Navigate through the ISO clauses using the sidebar.</li>
+                            <li>Use the 'Modules' section to manage risks, audits, and other key processes.</li>
+                            <li>Your progress on checklists and your module data are saved automatically.</li>
+                        </ul>
+                        ${annexNote}
+                    </div>
+                `;
+            }
+
+            function generateActionItemsHTML() { 
+                return `
+                    <h1 class="text-3xl lg:text-4xl font-bold text-gray-800 mb-4">Action Item Tracker</h1>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <div class="flex flex-wrap gap-4 mb-4 pb-4 border-b">
+                            <input type="text" id="actionItemInput" class="flex-grow p-2 border rounded-md" placeholder="New action item...">
+                            <input type="text" id="actionOwnerInput" class="p-2 border rounded-md" placeholder="Owner">
+                            <input type="date" id="actionDateInput" class="p-2 border rounded-md">
+                            <button id="addActionItemBtn" class="bg-blue-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-700">Add Item</button>
+                        </div>
+                        <div id="actionItemsList" class="space-y-3"></div>
+                    </div>`;
+            }
+
+            function generateRiskRegisterHTML() {
+                 const standardName = standardsData[appState.standard].name.split('(')[1].replace(')','');
+                 return `
+                    <h1 class="text-3xl lg:text-4xl font-bold text-gray-800 mb-4">Risk & Opportunity Register</h1>
+                    <p class="text-lg text-gray-600 mb-8">Manage your ${standardName} risks and opportunities.</p>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4 pb-4 border-b">
+                            <textarea id="riskDescription" class="md:col-span-3 p-2 border rounded-md" placeholder="Risk or Opportunity Description..."></textarea>
+                            <select id="riskLikelihood" class="p-2 border rounded-md"><option value="">Likelihood</option><option value="1">1 (Rare)</option><option value="2">2 (Unlikely)</option><option value="3">3 (Possible)</option><option value="4">4 (Likely)</option><option value="5">5 (Almost Certain)</option></select>
+                            <select id="riskSeverity" class="p-2 border rounded-md"><option value="">Severity</option><option value="1">1 (Insignificant)</option><option value="2">2 (Minor)</option><option value="3">3 (Moderate)</option><option value="4">4 (Major)</option><option value="5">5 (Catastrophic)</option></select>
+                            <button id="addRiskBtn" class="bg-blue-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-700">Add Risk/Opportunity</button>
+                        </div>
+                        <div id="riskList" class="space-y-3"></div>
+                    </div>`;
+            }
+
+            function generateComplianceTrackerHTML() { 
+                return `
+                    <h1 class="text-3xl lg:text-4xl font-bold text-gray-800 mb-4">Compliance Tracker</h1>
+                     <div class="bg-white p-6 rounded-lg shadow-md">
+                        <div class="flex flex-wrap gap-4 mb-4 pb-4 border-b">
+                            <input type="text" id="complianceObligationInput" class="flex-grow p-2 border rounded-md" placeholder="Obligation (e.g., GDPR, EPA Regulation)...">
+                            <input type="text" id="complianceSourceInput" class="p-2 border rounded-md" placeholder="Source (e.g., Legislation)">
+                             <select id="complianceStatusInput" class="p-2 border rounded-md"><option value="Compliant">Compliant</option><option value="Not Compliant">Not Compliant</option><option value="In Progress">In Progress</option></select>
+                            <button id="addComplianceBtn" class="bg-blue-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-700">Add Obligation</button>
+                        </div>
+                        <div id="complianceList" class="space-y-3"></div>
+                    </div>`;
+            }
+            
+            function generateAuditModuleHTML() { 
+                return `
+                    <h1 class="text-3xl lg:text-4xl font-bold text-gray-800 mb-4">Internal Audit Module</h1>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <h2 class="text-2xl font-semibold text-gray-700 mb-4">Audit Plan</h2>
+                            <div class="flex flex-wrap gap-4 mb-4 pb-4 border-b">
+                                <input type="text" id="auditAreaInput" class="flex-grow p-2 border rounded-md" placeholder="Area/Process to Audit...">
+                                <input type="date" id="auditDateInput" class="p-2 border rounded-md">
+                                <button id="addAuditPlanBtn" class="bg-blue-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-700">Add to Plan</button>
+                            </div>
+                            <div id="auditPlanList" class="space-y-3"></div>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                             <h2 class="text-2xl font-semibold text-gray-700 mb-4">Audit Findings</h2>
+                            <div class="flex flex-wrap gap-4 mb-4 pb-4 border-b">
+                                <input type="text" id="findingDescInput" class="flex-grow p-2 border rounded-md" placeholder="Finding description...">
+                                <select id="findingTypeInput" class="p-2 border rounded-md"><option value="NC">Nonconformity</option><option value="OFI">Opportunity for Improvement</option></select>
+                                <button id="addFindingBtn" class="bg-blue-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-700">Log Finding</button>
+                            </div>
+                            <div id="auditFindingList" class="space-y-3"></div>
+                        </div>
+                    </div>`;
+            }
+
+            function generateCorrectiveActionsHTML() {
+                return `
+                    <h1 class="text-3xl lg:text-4xl font-bold text-gray-800 mb-4">Corrective Action Tracker</h1>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 pb-4 border-b">
+                            <textarea id="caProblemInput" class="md:col-span-2 p-2 border rounded-md" placeholder="Problem / Nonconformity Description..."></textarea>
+                            <input type="text" id="caOwnerInput" class="p-2 border rounded-md" placeholder="Assigned To">
+                            <input type="date" id="caDueDateInput" class="p-2 border rounded-md">
+                             <select id="caStatusInput" class="p-2 border rounded-md"><option value="Open">Open</option><option value="In Progress">In Progress</option><option value="Closed">Closed</option></select>
+                            <button id="addCaBtn" class="bg-blue-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-700">Log Corrective Action</button>
+                        </div>
+                        <div id="caList" class="space-y-3"></div>
+                    </div>`;
+            }
+
+            function generateIntegrationMapHTML() {
+                return `
+                    <h1 class="text-3xl lg:text-4xl font-bold text-gray-800 mb-4">IMS Integration Map</h1>
+                    <p class="text-lg text-gray-600 mb-8">Identify overlapping clauses between standards to streamline your implementation. An action taken for one clause may satisfy requirements for others.</p>
+                    <div class="bg-white p-6 rounded-lg shadow-md overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead>
+                                <tr class="bg-gray-50">
+                                    <th class="p-3 font-semibold">Topic</th>
+                                    <th class="p-3 font-semibold">ISO 9001 (Quality)</th>
+                                    <th class="p-3 font-semibold">ISO 14001 (Environmental)</th>
+                                    <th class="p-3 font-semibold">ISO 27001 (InfoSec)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y">
+                                <tr class="hover:bg-gray-50"> <td class="p-3">Context of the Organization</td> <td class="p-3">4</td> <td class="p-3">4</td> <td class="p-3">4</td> </tr>
+                                <tr class="hover:bg-gray-50"> <td class="p-3">Leadership & Policy</td> <td class="p-3">5</td> <td class="p-3">5</td> <td class="p-3">5</td> </tr>
+                                <tr class="hover:bg-gray-50"> <td class="p-3">Risks & Opportunities</td> <td class="p-3">6.1</td> <td class="p-3">6.1</td> <td class="p-3">6.1</td> </tr>
+                                <tr class="hover:bg-gray-50"> <td class="p-3">Objectives</td> <td class="p-3">6.2</td> <td class="p-3">6.2</td> <td class="p-3">6.2</td> </tr>
+                                <tr class="hover:bg-gray-50"> <td class="p-3">Competence & Awareness</td> <td class="p-3">7.2, 7.3</td> <td class="p-3">7.2, 7.3</td> <td class="p-3">7.2, 7.3</td> </tr>
+                                <tr class="hover:bg-gray-50"> <td class="p-3">Communication</td> <td class="p-3">7.4</td> <td class="p-3">7.4</td> <td class="p-3">7.4</td> </tr>
+                                <tr class="hover:bg-gray-50"> <td class="p-3">Documented Information</td> <td class="p-3">7.5</td> <td class="p-3">7.5</td> <td class="p-3">7.5</td> </tr>
+                                <tr class="hover:bg-gray-50"> <td class="p-3">Monitoring & Measurement</td> <td class="p-3">9.1</td> <td class="p-3">9.1</td> <td class="p-3">9.1</td> </tr>
+                                <tr class="hover:bg-gray-50"> <td class="p-3">Internal Audit</td> <td class="p-3">9.2</td> <td class="p-3">9.2</td> <td class="p-3">9.2</td> </tr>
+                                <tr class="hover:bg-gray-50"> <td class="p-3">Management Review</td> <td class="p-3">9.3</td> <td class="p-3">9.3</td> <td class="p-3">9.3</td> </tr>
+                                <tr class="hover:bg-gray-50"> <td class="p-3">Nonconformity & Corrective Action</td> <td class="p-3">10.2</td> <td class="p-3">10.2</td> <td class="p-3">10.1</td> </tr>
+                                <tr class="hover:bg-gray-50"> <td class="p-3">Continual Improvement</td> <td class="p-3">10.3</td> <td class="p-3">10.3</td> <td class="p-3">10.2</td> </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            }
+
+            function generateTrainingHTML() {
+                return `
+                     <h1 class="text-3xl lg:text-4xl font-bold text-gray-800 mb-4">Training & Awareness</h1>
+                     <div class="space-y-8">
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <h2 class="text-2xl font-semibold text-gray-700 mb-2">What is a Management System?</h2>
+                            <p class="text-gray-600">A Management System is the framework of policies, processes, and procedures used by an organization to ensure that it can fulfill all the tasks required to achieve its objectives. For example, a Quality Management System (ISO 9001) is designed to consistently meet customer requirements.</p>
+                        </div>
+                         <div class="bg-white p-6 rounded-lg shadow-md">
+                            <h2 class="text-2xl font-semibold text-gray-700 mb-2">The PDCA Cycle</h2>
+                            <p class="text-gray-600">Most ISO standards are based on the Plan-Do-Check-Act (PDCA) cycle for continual improvement:</p>
+                            <ul class="list-disc list-inside mt-2 space-y-1 text-gray-600">
+                                <li><b>Plan:</b> Establish objectives and processes necessary to deliver results. (e.g., Clause 6: Planning).</li>
+                                <li><b>Do:</b> Implement the processes as planned. (e.g., Clause 8: Operation).</li>
+                                <li><b>Check:</b> Monitor and measure processes and results against policies and objectives. (e.g., Clause 9: Performance Evaluation).</li>
+                                <li><b>Act:</b> Take actions to continually improve performance. (e.g., Clause 10: Improvement).</li>
+                            </ul>
+                        </div>
+                     </div>
+                `;
+            }
+            
+            function generateClauseHTML(clauseKey, data, sector, standard) {
+                 if (clauseKey === 'annexA') {
+                    return generateAnnexAHTML(data);
+                }
+
+                const standardContent = standardsData[standard];
+                const guidanceHTML = data.guidance(sector, standardContent.sectorExamples).map(item => `
+                    <div><h3 class="font-semibold text-gray-800">${item.title}</h3><p class="text-gray-600">${item.text}</p></div>`).join('');
+
+                const geminiToolsHTML = data.geminiTools ? `
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h2 class="text-2xl font-semibold text-gray-700 mb-4 border-b pb-2">✨ AI-Powered Tools</h2>
+                        <div class="space-y-3">${Object.keys(data.geminiTools || {}).map(toolId => {
+                            const tool = standardContent.geminiTools[toolId];
+                            if(!tool) return '';
+                            return `<div class="template-card border-green-500 bg-green-50 p-4 rounded-md flex justify-between items-center">
+                                <span class="font-medium text-green-800">${tool.name}</span>
+                                <button class="open-gemini-btn bg-green-600 text-white px-3 py-1 rounded-md text-sm hover:bg-green-700" data-toolid="${toolId}">Launch</button>
+                            </div>`
+                        }).join('')}
+                        </div>
+                    </div>` : '';
+
+                return `
+                    <h1 class="text-3xl lg:text-4xl font-bold text-gray-800 mb-2">${data.title}</h1>
+                    <p class="text-lg text-gray-600 mb-8">${data.description}</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="space-y-8">
+                            <div class="bg-white p-6 rounded-lg shadow-md">
+                                <h2 class="text-2xl font-semibold text-gray-700 mb-4 border-b pb-2">Guidance for ${sector}</h2>
+                                <div class="space-y-4">${guidanceHTML}</div>
+                            </div>
+                            ${geminiToolsHTML}
+                        </div>
+                        <div class="space-y-8">
+                            <div class="bg-white p-6 rounded-lg shadow-md">
+                                <h2 class="text-2xl font-semibold text-gray-700 mb-4 border-b pb-2">Document Templates</h2>
+                                <div class="space-y-3">${(data.templates || []).map(templateId => {
+                                    const template = standardContent.templates[templateId];
+                                     if(!template) return '';
+                                    return `<div class="template-card border-blue-500 bg-blue-50 p-4 rounded-md flex justify-between items-center">
+                                        <span class="font-medium text-blue-800">${template.title}</span>
+                                        <button class="open-modal-btn bg-blue-600 text-white px-3 py-1 rounded-md text-sm hover:bg-blue-700" data-templateid="${templateId}">View</button>
+                                    </div>`
+                                }).join('')}
+                                </div>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg shadow-md">
+                                <h2 class="text-2xl font-semibold text-gray-700 mb-4 border-b pb-2">Gap Analysis Checklist</h2>
+                                <div id="${clauseKey}-checklist" class="space-y-3">${(data.checklist || []).map(item => `
+                                    <label class="flex items-center text-gray-700">
+                                        <input type="checkbox" id="${standard}-${item.id}" class="h-5 w-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500 mr-3 checklist-item">
+                                        <span>${item.label}</span>
+                                    </label>`).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+            }
+
+            function generateAnnexAHTML(data) {
+                const controls = {
+                    '5. Organisational controls': [ { id: 'A.5.1', title: 'Policies for information security' }, { id: 'A.5.7', title: 'Threat intelligence' }, { id: 'A.5.23', title: 'Information security for use of cloud services' } ],
+                    '6. People controls': [ { id: 'A.6.3', title: 'Information security awareness, education and training' } ],
+                    '7. Physical controls': [ { id: 'A.7.2', title: 'Physical entry' }, { id: 'A.7.4', title: 'Physical security monitoring' } ],
+                    '8. Technological controls': [ { id: 'A.8.1', title: 'User end point devices' }, { id: 'A.8.9', title: 'Configuration management' }, { id: 'A.8.16', title: 'Monitoring activities' } ]
+                };
+
+                let controlsHTML = '';
+                for (const theme in controls) {
+                    controlsHTML += `<h3 class="text-xl font-semibold text-gray-700 mt-6 mb-2">${theme}</h3>`;
+                    controls[theme].forEach(control => {
+                        const status = appState.annexAStatus[control.id] || 'Not Assessed';
+                         controlsHTML += `
+                            <div class="annex-control-row grid grid-cols-12 gap-4 py-2 border-b items-center">
+                                <div class="col-span-2 font-mono text-sm text-gray-600">${control.id}</div>
+                                <div class="col-span-6 text-gray-800">${control.title}</div>
+                                <div class="col-span-4">
+                                    <select data-control-id="${control.id}" class="annex-status-select w-full p-1 border rounded-md text-sm">
+                                        <option value="Not Assessed" ${status === 'Not Assessed' ? 'selected' : ''}>Not Assessed</option>
+                                        <option value="Applicable & Implemented" ${status === 'Applicable & Implemented' ? 'selected' : ''}>Applicable & Implemented</option>
+                                        <option value="Applicable & Not Implemented" ${status === 'Applicable & Not Implemented' ? 'selected' : ''}>Applicable & Not Implemented</option>
+                                        <option value="Not Applicable" ${status === 'Not Applicable' ? 'selected' : ''}>Not Applicable</option>
+                                    </select>
+                                </div>
+                            </div>
+                         `;
+                    });
+                }
+                
+                return `
+                     <h1 class="text-3xl lg:text-4xl font-bold text-gray-800 mb-2">${data.title}</h1>
+                     <p class="text-lg text-gray-600 mb-8">${data.description}</p>
+                     <div class="bg-white p-6 rounded-lg shadow-md">
+                        <div class="grid grid-cols-12 gap-4 pb-2 border-b font-bold text-gray-600">
+                            <div class="col-span-2">Control ID</div>
+                            <div class="col-span-6">Control Title</div>
+                            <div class="col-span-4">Implementation Status</div>
+                        </div>
+                        ${controlsHTML}
+                     </div>
+                `;
+            }
+            
+            // --- MODULE LOGIC & RENDERING ---
+            function renderItems(listId, items, renderFn) {
+                const listEl = document.getElementById(listId);
+                if (!listEl) return;
+                listEl.innerHTML = '';
+                if (!items || items.length === 0) {
+                    listEl.innerHTML = `<p class="text-gray-500 text-center py-4">No items yet.</p>`;
+                } else {
+                    items.forEach((item, index) => listEl.appendChild(renderFn(item, index)));
+                }
+            }
+            
+            function setupModuleData() {
+                renderActionItems();
+                renderRisks();
+                renderComplianceItems();
+                renderAuditPlan();
+                renderAuditFindings();
+                renderCorrectiveActions();
+            }
+
+            function saveState() {
+                localStorage.setItem('appState', JSON.stringify(appState));
+            }
+            
+            // Render functions for each module
+            function renderActionItems() {
+                renderItems('actionItemsList', appState.actionItems, (item, index) => {
+                    const el = document.createElement('div');
+                    el.className = `item-row p-3 border rounded-md flex items-center justify-between ${item.completed ? 'completed bg-gray-100' : 'bg-white'}`;
+                    el.innerHTML = `
+                        <div class="flex items-center flex-grow">
+                            <input type="checkbox" data-index="${index}" class="h-5 w-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500 mr-3 action-checkbox" ${item.completed ? 'checked' : ''}>
+                            <div>
+                                <p class="font-medium text-gray-800">${item.text}</p>
+                                <p class="text-sm text-gray-500"><span class="font-semibold">${item.owner || 'No owner'}</span> | Due: ${item.dueDate || 'N/A'}</p>
+                            </div>
+                        </div>
+                        <button data-index="${index}" class="delete-btn text-red-500 hover:text-red-700 text-xl" data-type="actionItems">&times;</button>`;
+                    return el;
+                });
+            }
+
+            function renderRisks() {
+                renderItems('riskList', appState.risks, (item, index) => {
+                    const score = item.likelihood * item.severity;
+                    let riskClass = 'risk-low';
+                    if (score >= 6) riskClass = 'risk-medium';
+                    if (score >= 12) riskClass = 'risk-high';
+                    if (score >= 20) riskClass = 'risk-critical';
+
+                    const el = document.createElement('div');
+                    el.className = 'item-row p-3 border rounded-md flex items-center justify-between';
+                    el.innerHTML = `
+                        <div class="flex-grow"><p class="font-medium text-gray-800">${item.description}</p></div>
+                        <div class="flex items-center gap-4">
+                            <span class="text-sm">L: ${item.likelihood}</span>
+                            <span class="text-sm">S: ${item.severity}</span>
+                            <span class="font-bold text-sm px-2 py-1 rounded-full ${riskClass}">Score: ${score}</span>
+                            <button data-index="${index}" class="delete-btn text-red-500 hover:text-red-700 text-xl" data-type="risks">&times;</button>
+                        </div>`;
+                    return el;
+                });
+            }
+            function renderComplianceItems() {
+                 renderItems('complianceList', appState.complianceItems, (item, index) => {
+                    const el = document.createElement('div');
+                    el.className = 'item-row p-3 border rounded-md flex items-center justify-between bg-white';
+                    el.innerHTML = `
+                        <div>
+                            <p class="font-medium text-gray-800">${item.obligation}</p>
+                            <p class="text-sm text-gray-500"><span class="font-semibold">${item.source}</span> | Status: ${item.status}</p>
+                        </div>
+                        <button data-index="${index}" class="delete-btn text-red-500 hover:text-red-700 text-xl" data-type="complianceItems">&times;</button>`;
+                    return el;
+                });
+            }
+            function renderAuditPlan() {
+                 renderItems('auditPlanList', appState.auditPlan, (item, index) => {
+                    const el = document.createElement('div');
+                    el.className = 'item-row p-3 border rounded-md flex items-center justify-between bg-white';
+                    el.innerHTML = `
+                        <div>
+                            <p class="font-medium text-gray-800">${item.area}</p>
+                            <p class="text-sm text-gray-500">Planned for: ${item.date}</p>
+                        </div>
+                        <button data-index="${index}" class="delete-btn text-red-500 hover:text-red-700 text-xl" data-type="auditPlan">&times;</button>`;
+                    return el;
+                });
+            }
+            function renderAuditFindings() {
+                renderItems('auditFindingList', appState.auditFindings, (item, index) => {
+                    const typeClass = item.type === 'NC' ? 'text-red-600' : 'text-yellow-600';
+                    const el = document.createElement('div');
+                    el.className = 'item-row p-3 border rounded-md flex items-center justify-between bg-white';
+                    el.innerHTML = `
+                        <div>
+                            <p class="font-medium text-gray-800">${item.description}</p>
+                            <p class="text-sm font-semibold ${typeClass}">${item.type}</p>
+                        </div>
+                        <button data-index="${index}" class="delete-btn text-red-500 hover:text-red-700 text-xl" data-type="auditFindings">&times;</button>`;
+                    return el;
+                });
+            }
+            function renderCorrectiveActions() {
+                renderItems('caList', appState.correctiveActions, (item, index) => {
+                    const el = document.createElement('div');
+                    el.className = 'item-row p-3 border rounded-md flex items-center justify-between bg-white';
+                    el.innerHTML = `
+                        <div>
+                            <p class="font-medium text-gray-800">${item.problem}</p>
+                            <p class="text-sm text-gray-500"><span class="font-semibold">${item.owner}</span> | Due: ${item.dueDate} | Status: ${item.status}</p>
+                        </div>
+                        <button data-index="${index}" class="delete-btn text-red-500 hover:text-red-700 text-xl" data-type="correctiveActions">&times;</button>`;
+                    return el;
+                });
+            }
+
+
+            // --- UI & EVENT LISTENERS ---
+            function setupChecklists(standard) {
+                const checkboxes = document.querySelectorAll('.checklist-item');
+                totalCheckboxes = checkboxes.length;
+                checkboxes.forEach(checkbox => {
+                    const saved = localStorage.getItem(checkbox.id);
+                    if (saved === 'true') checkbox.checked = true;
+                    checkbox.addEventListener('change', () => {
+                        localStorage.setItem(checkbox.id, checkbox.checked);
+                        updateProgressBar();
+                    });
+                });
+            }
+
+            function updateProgressBar() {
+                 const compliancePercentEl = document.getElementById('compliancePercent');
+                 const checked = document.querySelectorAll('.checklist-item:checked');
+                 const percentage = totalCheckboxes > 0 ? Math.round((checked.length / totalCheckboxes) * 100) : 0;
+                 progressBar.style.width = `${percentage}%`;
+                 progressBar.textContent = `${percentage}%`;
+                 if (compliancePercentEl) compliancePercentEl.textContent = `${percentage}%`;
+            }
+
+            function setupNavigation() {
+                const navLinks = document.querySelectorAll('.nav-link');
+                const contentSections = document.querySelectorAll('.content-section');
+                
+                function showSection(hash) {
+                    contentSections.forEach(section => section.classList.add('hidden'));
+                    navLinks.forEach(link => link.classList.remove('active'));
+                    const targetSection = document.querySelector(hash);
+                    const targetLink = document.querySelector(`.nav-link[href="${hash}"]`);
+                    if (targetSection) targetSection.classList.remove('hidden');
+                    if (targetLink) targetLink.classList.add('active');
+                    if (window.innerWidth < 1024) {
+                        sidebar.classList.add('-translate-x-full');
+                    }
+                }
+                navLinks.forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const hash = new URL(link.href).hash || '#home';
+                        history.pushState(null, null, hash);
+                        showSection(hash);
+                    });
+                });
+                window.addEventListener('popstate', () => showSection(window.location.hash || '#home'));
+                showSection(window.location.hash || '#home');
+            }
+            
+            function setupEventListeners() {
+                menuToggle.addEventListener('click', () => sidebar.classList.toggle('-translate-x-full'));
+                
+                 const templateModal = document.getElementById('templateModal');
+                const closeModalBtn = document.getElementById('closeModal');
+                const modalTitle = document.getElementById('modalTitle');
+                const modalText = document.getElementById('modalText');
+                const templateModalFooter = document.getElementById('templateModalFooter');
+                
+                const geminiModal = document.getElementById('geminiModal');
+                const closeGeminiModalBtn = document.getElementById('closeGeminiModal');
+                const geminiModalTitle = document.getElementById('geminiModalTitle');
+                const geminiModalPrompt = document.getElementById('geminiModalPrompt');
+                const geminiModalInput = document.getElementById('geminiModalInput');
+                const geminiModalResult = document.getElementById('geminiModalResult');
+                const geminiGenerateButton = document.getElementById('geminiGenerateButton');
+                const geminiLoader = document.getElementById('geminiLoader');
+                let currentToolId = null;
+
+                document.body.addEventListener('click', (e) => {
+                    // --- MODULE ADD BUTTONS ---
+                    if (e.target.id === 'addActionItemBtn') {
+                        const text = document.getElementById('actionItemInput').value.trim();
+                        if (text) {
+                            appState.actionItems.push({ text, owner: document.getElementById('actionOwnerInput').value.trim(), dueDate: document.getElementById('actionDateInput').value, completed: false });
+                            saveState(); renderActionItems();
+                            document.getElementById('actionItemInput').value = ''; document.getElementById('actionOwnerInput').value = ''; document.getElementById('actionDateInput').value = '';
+                        }
+                    } else if (e.target.id === 'addRiskBtn') {
+                        const description = document.getElementById('riskDescription').value.trim();
+                        const likelihood = document.getElementById('riskLikelihood').value;
+                        const severity = document.getElementById('riskSeverity').value;
+                        if (description && likelihood && severity) {
+                            appState.risks.push({ description, likelihood: parseInt(likelihood), severity: parseInt(severity) });
+                            saveState(); renderRisks();
+                            document.getElementById('riskDescription').value = '';
+                        } else { alert('Please fill out all risk fields.'); }
+                    } else if (e.target.id === 'addComplianceBtn') {
+                        const obligation = document.getElementById('complianceObligationInput').value.trim();
+                        if (obligation) {
+                           appState.complianceItems.push({ obligation, source: document.getElementById('complianceSourceInput').value.trim(), status: document.getElementById('complianceStatusInput').value });
+                           saveState(); renderComplianceItems();
+                           document.getElementById('complianceObligationInput').value = ''; document.getElementById('complianceSourceInput').value = '';
+                        }
+                    } else if (e.target.id === 'addAuditPlanBtn') {
+                        const area = document.getElementById('auditAreaInput').value.trim();
+                        if (area) {
+                           appState.auditPlan.push({ area, date: document.getElementById('auditDateInput').value });
+                           saveState(); renderAuditPlan();
+                           document.getElementById('auditAreaInput').value = ''; document.getElementById('auditDateInput').value = '';
+                        }
+                    } else if (e.target.id === 'addFindingBtn') {
+                        const description = document.getElementById('findingDescInput').value.trim();
+                        if(description) {
+                            appState.auditFindings.push({ description, type: document.getElementById('findingTypeInput').value });
+                            saveState(); renderAuditFindings();
+                            document.getElementById('findingDescInput').value = '';
+                        }
+                    } else if (e.target.id === 'addCaBtn') {
+                        const problem = document.getElementById('caProblemInput').value.trim();
+                        if(problem) {
+                            appState.correctiveActions.push({ problem, owner: document.getElementById('caOwnerInput').value.trim(), dueDate: document.getElementById('caDueDateInput').value, status: document.getElementById('caStatusInput').value });
+                            saveState(); renderCorrectiveActions();
+                             document.getElementById('caProblemInput').value = ''; document.getElementById('caOwnerInput').value = ''; document.getElementById('caDueDateInput').value = '';
+                        }
+                    }
+
+                    // --- GENERIC DELETE BUTTON ---
+                    if (e.target.classList.contains('delete-btn')) {
+                        const dataType = e.target.dataset.type;
+                        const index = e.target.dataset.index;
+                        if (appState[dataType] && confirm('Are you sure you want to delete this item?')) {
+                            appState[dataType].splice(index, 1);
+                            saveState();
+                            startApp();
+                        }
+                    }
+                    
+                    if (e.target.classList.contains('action-checkbox')) {
+                        appState.actionItems[e.target.dataset.index].completed = e.target.checked;
+                        saveState(); renderActionItems();
+                    }
+
+                    // --- MODAL AND GEMINI LOGIC ---
+                    if (e.target.classList.contains('open-gemini-btn')) {
+                        currentToolId = e.target.dataset.toolid;
+                        const toolData = standardsData[appState.standard].geminiTools[currentToolId];
+                        if (toolData) {
+                            geminiModalTitle.textContent = toolData.name;
+                            geminiModalPrompt.textContent = toolData.promptText;
+                            geminiModalInput.value = '';
+                            geminiModalResult.innerHTML = '';
+                            geminiModal.style.display = 'flex';
+                        }
+                    }
+                    if (e.target.classList.contains('open-modal-btn')) {
+                        const templateId = e.target.dataset.templateid;
+                        const templateData = standardsData[appState.standard].templates[templateId];
+                        if (templateData) {
+                            modalTitle.textContent = templateData.title;
+                            modalText.value = templateData.content;
+                            templateModalFooter.innerHTML = `
+                                <button class="ai-template-helper bg-green-600 text-white px-3 py-2 rounded-lg text-sm hover:bg-green-700" data-template-title="${templateData.title}">✨ AI Draft Helper</button>
+                                <button class="copy-button bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">Copy to Clipboard</button>
+                            `;
+                            templateModal.style.display = 'flex';
+                        }
+                    }
+                    if(e.target.classList.contains('ai-template-helper')) {
+                        currentToolId = 'templateHelper';
+                        const toolData = standardsData[appState.standard].geminiTools[currentToolId];
+                        geminiModal.dataset.templateTitle = e.target.dataset.templateTitle;
+                        geminiModalTitle.textContent = toolData.name;
+                        geminiModalPrompt.textContent = toolData.promptText;
+                        geminiModalInput.value = '';
+                        geminiModalResult.innerHTML = '';
+                        geminiModal.style.display = 'flex';
+                    }
+                    if (e.target.classList.contains('copy-button')) {
+                         modalText.select();
+                         document.execCommand('copy');
+                         e.target.textContent = 'Copied!';
+                         setTimeout(() => { e.target.textContent = 'Copy to Clipboard'; }, 2000);
+                    }
+                });
+                
+                document.body.addEventListener('change', (e) => {
+                    if (e.target.classList.contains('annex-status-select')) {
+                        const controlId = e.target.dataset.controlId;
+                        appState.annexAStatus[controlId] = e.target.value;
+                        saveState();
+                    }
+                });
+
+                closeModalBtn.addEventListener('click', () => templateModal.style.display = 'none');
+                templateModal.addEventListener('click', (e) => { if (e.target === templateModal) templateModal.style.display = 'none'; });
+                closeGeminiModalBtn.addEventListener('click', () => geminiModal.style.display = 'none');
+                geminiModal.addEventListener('click', (e) => { if (e.target === geminiModal) geminiModal.style.display = 'none'; });
+                geminiGenerateButton.addEventListener('click', async () => {
+                    const userInput = geminiModalInput.value.trim();
+                    const { standard, sector } = appState;
+                    const templateTitle = geminiModal.dataset.templateTitle || '';
+                    if (userInput && currentToolId && sector && standard) {
+                        const tool = standardsData[standard].geminiTools[currentToolId];
+                        const prompt = tool.buildPrompt(userInput, sector, templateTitle);
+                        await callGeminiAPI(prompt, geminiModalResult);
+                    }
+                });
+            }
+            
+            // --- API CALL ---
+            async function callGeminiAPI(prompt, resultElement) {
+                resultElement.innerHTML = '';
+                geminiLoader.style.display = 'flex';
+                geminiGenerateButton.disabled = true;
+
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+                    });
+                    if (!response.ok) throw new Error(`API error: ${response.statusText}`);
+                    const result = await response.json();
+                    const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                    resultElement.textContent = text || "No response generated.";
+                } catch (error) {
+                    console.error("Gemini API call failed:", error);
+                    resultElement.textContent = "Failed to get a response from the AI assistant.";
+                } finally {
+                    geminiLoader.style.display = 'none';
+                    geminiGenerateButton.disabled = false;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+
